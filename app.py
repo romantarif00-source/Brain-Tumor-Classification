@@ -5,9 +5,9 @@ import numpy as np
 from PIL import Image
 from pathlib import Path
 
-# ----------------------------------
+# ==========================================
 # PAGE CONFIGURATION
-# ----------------------------------
+# ==========================================
 
 st.set_page_config(
     page_title="Brain Tumor Classification",
@@ -15,9 +15,9 @@ st.set_page_config(
     layout="centered"
 )
 
-# ----------------------------------
-# WHITE, PINK AND PURPLE THEME
-# ----------------------------------
+# ==========================================
+# CUSTOM WHITE, PINK AND PURPLE THEME
+# ==========================================
 
 st.markdown("""
 <style>
@@ -29,8 +29,8 @@ st.markdown("""
         #ffffff 0%,
         #fff0f7 50%,
         #f3e8ff 100%
-    );
-    color: #974cae;
+    ) !important;
+    color: #a044a8 !important;
 }
 
 /* Main Container */
@@ -43,7 +43,7 @@ st.markdown("""
 /* Main Title */
 .title {
     text-align: center;
-    color: #a044b5;
+    color: #a044b5 !important;
     font-size: 40px;
     font-weight: 800;
     margin-bottom: 8px;
@@ -52,7 +52,7 @@ st.markdown("""
 /* Subtitle */
 .subtitle {
     text-align: center;
-    color: #d16b9e;
+    color: #d16b9e !important;
     font-size: 18px;
     margin-bottom: 25px;
 }
@@ -64,42 +64,85 @@ h1, h2, h3 {
 
 /* Normal Text */
 p, label {
-    color: #974cae;
+    color: #a044a8 !important;
 }
 
-/* Upload Box */
+/* Info Box */
+[data-testid="stAlert"] {
+    background: #fff0f7 !important;
+    border: 1px solid #e9a5cf !important;
+    border-radius: 14px !important;
+}
+
+[data-testid="stAlert"] p {
+    color: #a044a8 !important;
+}
+
+/* Upload Outer Box */
 [data-testid="stFileUploader"] {
-    background: #ffffff;
-    border: 2px dashed #d68ac2;
-    border-radius: 16px;
-    padding: 18px;
+    background: #ffffff !important;
+    border: 2px dashed #d68ac2 !important;
+    border-radius: 16px !important;
+    padding: 18px !important;
 }
 
-/* Buttons */
+/* Upload Inner Area */
+[data-testid="stFileUploaderDropzone"] {
+    background: #fff5fb !important;
+    border: 1px solid #edc5e2 !important;
+    border-radius: 12px !important;
+}
+
+/* Upload Button */
+[data-testid="stFileUploaderDropzone"] button {
+    background: #f5d9ed !important;
+    color: #a044b5 !important;
+    border: 1px solid #d68ac2 !important;
+    border-radius: 10px !important;
+}
+
+/* Upload Button Hover */
+[data-testid="stFileUploaderDropzone"] button:hover {
+    background: #edc5e2 !important;
+    color: #8e3a9e !important;
+}
+
+/* Upload Text */
+[data-testid="stFileUploaderDropzone"] span,
+[data-testid="stFileUploaderDropzone"] small {
+    color: #a044a8 !important;
+}
+
+/* Uploaded File Details */
+[data-testid="stFileUploaderFile"] {
+    background: #fff5fb !important;
+    border: 1px solid #edc5e2 !important;
+    border-radius: 10px !important;
+}
+
+/* Analyze Button */
 .stButton > button {
     background: linear-gradient(
         90deg,
-        #d65b9c,
-        #9855c9
-    );
-    color: #ffffff;
-    border: none;
-    border-radius: 14px;
-    padding: 12px 20px;
-    font-weight: bold;
+        #e879b0,
+        #a56bd5
+    ) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 12px 20px !important;
+    font-weight: bold !important;
     width: 100%;
-    transition: 0.3s;
 }
 
-/* Button Hover */
+/* Analyze Button Hover */
 .stButton > button:hover {
     background: linear-gradient(
         90deg,
-        #b94387,
-        #7940b0
-    );
-    color: #ffffff;
-    border: none;
+        #cf5b99,
+        #8950bd
+    ) !important;
+    color: #ffffff !important;
 }
 
 /* Progress Bar */
@@ -108,26 +151,28 @@ p, label {
         90deg,
         #ed83b5,
         #a56bd5
-    );
-}
-
-/* Alerts */
-[data-testid="stAlert"] {
-    border-radius: 14px;
+    ) !important;
 }
 
 /* Divider */
 hr {
-    border-color: #edc5e2;
+    border-color: #edc5e2 !important;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    color: #bd70a5;
+    font-size: 13px;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 
-# ----------------------------------
-# MODEL PATH
-# ----------------------------------
+# ==========================================
+# MODEL FILE PATH
+# ==========================================
 
 MODEL_PATH = (
     Path(__file__).parent
@@ -136,9 +181,9 @@ MODEL_PATH = (
 )
 
 
-# ----------------------------------
+# ==========================================
 # LOAD TRAINED MODEL
-# ----------------------------------
+# ==========================================
 
 @st.cache_resource
 def load_brain_model():
@@ -156,9 +201,9 @@ def load_brain_model():
     return model
 
 
-# ----------------------------------
+# ==========================================
 # WEBSITE HEADER
-# ----------------------------------
+# ==========================================
 
 st.markdown(
     '<div class="title">🧠 Brain Tumor Classification</div>',
@@ -179,9 +224,9 @@ st.info(
 )
 
 
-# ----------------------------------
+# ==========================================
 # IMAGE UPLOAD
-# ----------------------------------
+# ==========================================
 
 uploaded_file = st.file_uploader(
     "Choose an MRI Image",
@@ -189,9 +234,9 @@ uploaded_file = st.file_uploader(
 )
 
 
-# ----------------------------------
+# ==========================================
 # IMAGE PROCESSING AND PREDICTION
-# ----------------------------------
+# ==========================================
 
 if uploaded_file is not None:
 
@@ -240,7 +285,7 @@ if uploaded_file is not None:
                     axis=0
                 )
 
-                # Predict
+                # Model prediction
                 prediction = model.predict(
                     img_array,
                     verbose=0
@@ -253,7 +298,7 @@ if uploaded_file is not None:
                     "Pituitary Tumor"
                 ]
 
-                # Get predicted class
+                # Predicted class
                 predicted_index = int(
                     np.argmax(prediction[0])
                 )
@@ -262,15 +307,12 @@ if uploaded_file is not None:
                     class_names[predicted_index]
                 )
 
-                # Confidence
+                # Confidence score
                 confidence = float(
                     prediction[0][predicted_index]
                 ) * 100
 
-            # ----------------------------------
-            # DISPLAY RESULTS
-            # ----------------------------------
-
+            # Display prediction
             st.success(
                 "Prediction completed successfully!"
             )
@@ -304,9 +346,9 @@ if uploaded_file is not None:
         st.code(str(e))
 
 
-# ----------------------------------
+# ==========================================
 # FOOTER
-# ----------------------------------
+# ==========================================
 
 st.divider()
 
