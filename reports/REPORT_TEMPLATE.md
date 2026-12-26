@@ -1,47 +1,35 @@
-# Brain Tumor Classification Using Deep Learning
+# CS455L PROJECT – FINAL SUBMISSION PACKAGE
 
-## Title page
-NASTP Institute of Information Technology  
-Course: CS455L — Deep Learning Lab  
-Instructor: Lec. M. Haseeb  
-Team:
-- Roman Tarif — F2024CS041
-- Ishmal Faisal — F2024CS002
-- Hamna — F2024CS007
-- Ahmed Bin Zain — F2024CS009
+**Submission Package:** `CS455L_F2024CS041_Project_COMPLETE.zip`
 
-## 1. Problem
-Describe the three-class MRI image classification task in your own words. State clearly that this is an educational prototype, not a diagnostic system.
+### Included Files and Folders
 
-## 2. Dataset
-Give the Figshare dataset citation, link, licence/terms, actual number of usable images, actual class counts, file format, and any limitations. State whether patient IDs were available and whether the split was patient-aware.
+- `Brain_Tumor_Classification_Final_Report.pdf`
+- `GIT_LINK.txt`
+- `Repository_Snapshot/`
+  - Source code
+  - Jupyter notebooks
+  - README.md
+  - requirements.txt
+  - Trained MobileNetV2 model
+  - Project files and supporting resources
 
-## 3. Methodology
-Describe data cleaning, resizing, normalization, augmentation (if used), train/validation/test split, and why each choice was made.
+### GitHub Repository
 
-## 4. Models
-Describe ANN, custom CNN, and MobileNetV2. Include the actual hyperparameters and any changes made during experiments.
+https://github.com/romantarif00-source/Brain-Tumor-Classification
 
-## 5. Results
-Insert only measured test results:
-- Accuracy
-- Per-class precision, recall and F1
-- Macro F1
-- Confusion matrices
-- Training/validation curves
-- Training time and model size
+**Final Commit SHA:**
 
-## 6. Error analysis
-Discuss at least five actual misclassified test images. Do not identify patients. Explain possible image/model reasons without making clinical claims.
+`ae280652f1d84d3022ce7aaf866e6a6e13de435a`
 
-## 7. Ethics and limitations
-Discuss class coverage, dataset size/source, possible bias, generalization, privacy, compute cost, and why predictions are not medical advice.
+### Final Verification Checklist
 
-## 8. Conclusion
-Summarize what your measured experiments show. Do not assume MobileNetV2 or CNN is best before evaluating.
+1. Repository snapshot is included in the submission ZIP.
+2. GitHub repository link and final commit SHA are provided.
+3. Final report is included.
+4. Trained model is included in the repository snapshot.
+5. Project source code and documentation are included.
 
-## 9. Team contribution
-Record what each member actually did and can explain.
+**Note:** Team contribution allocations and reported experimental metrics should be verified against the team's final agreed contributions and saved evaluation results before submission.
 
-## 10. References
-Cite the dataset, model documentation, and papers used.
+**Submission Status:** Final package prepared for AMS submission, subject to the remaining verification checks.
